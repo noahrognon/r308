@@ -1,11 +1,132 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<main class="scene">
+		<div class="halo" aria-hidden="true"></div>
+		<div class="scanlines" aria-hidden="true"></div>
+
+		<section class="message">
+			<p class="headline">Tu as trouvé la première étape.</p>
+			<p class="sub">Ne laisse pas quelqu’un d’autre résoudre ce qui t’appartient.</p>
+		</section>
+	</main>
 </Layout>
+
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap');
+
+	:global(body) {
+		font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+		background: radial-gradient(circle at 18% 22%, #0f172a, #020617 55%, #000);
+		color: #e2e8f0;
+	}
+
+	.scene {
+		min-height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		overflow: hidden;
+		padding: 2rem;
+		isolation: isolate;
+	}
+
+	.halo {
+		position: absolute;
+		width: 75vmax;
+		height: 75vmax;
+		background: conic-gradient(
+			from 60deg,
+			#4f46e5,
+			#0ea5e9,
+			#22d3ee,
+			#14b8a6,
+			#4f46e5
+		);
+		filter: blur(120px);
+		opacity: 0.35;
+		animation: rotate 28s linear infinite;
+	}
+
+	.scanlines {
+		position: absolute;
+		inset: -25%;
+		background-image: repeating-linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.04) 0,
+			rgba(255, 255, 255, 0.04) 1px,
+			transparent 1px,
+			transparent 12px
+		);
+		transform: skewY(-6deg);
+		animation: drift 14s ease-in-out infinite alternate;
+		opacity: 0.45;
+		mix-blend-mode: screen;
+	}
+
+	.message {
+		position: relative;
+		max-width: 720px;
+		text-align: center;
+		backdrop-filter: blur(10px);
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		padding: 2.75rem 2.5rem;
+		background: rgba(6, 10, 24, 0.7);
+		box-shadow:
+			0 25px 70px rgba(0, 0, 0, 0.55),
+			0 0 40px rgba(14, 165, 233, 0.25);
+		border-radius: 26px;
+		overflow: hidden;
+	}
+
+	.message::after {
+		content: '';
+		position: absolute;
+		inset: 1px;
+		border-radius: 24px;
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		mask-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.6), transparent 55%);
+		pointer-events: none;
+	}
+
+	.headline {
+		font-size: clamp(2.4rem, 4vw, 3.6rem);
+		margin: 0 0 0.6rem;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+	}
+
+	.sub {
+		margin: 0;
+		font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+		color: #cbd5f5;
+		line-height: 1.65;
+	}
+
+	@keyframes rotate {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@keyframes drift {
+		from {
+			transform: translate3d(-6%, -8%, 0) skewY(-6deg);
+		}
+		to {
+			transform: translate3d(8%, 10%, 0) skewY(-6deg);
+		}
+	}
+
+	@media (max-width: 640px) {
+		.message {
+			padding: 2.25rem 1.75rem;
+		}
+	}
+</style>
